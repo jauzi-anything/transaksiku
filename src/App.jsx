@@ -1,51 +1,73 @@
+import { Suspense } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ThemeProvider } from 'next-themes';
+import { Toaster } from '@/components/ui/sonner';
+import { TooltipProvider } from '@/components/ui/tooltip';
+import AppShell from '@/components/layout/AppShell';
+import AppErrorBoundary from '@/components/common/AppErrorBoundary';
+import lazyWithReload from '@/lib/lazyWithReload';
+import Index from './pages/Index';
+import NotFound from './pages/NotFound';
 
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { AppProvider } from "./contexts/AppContext";
-import Layout from "./components/Layout";
-import Index from "./pages/Index";
-import Dashboard from "./pages/Dashboard";
-import Rekening from "./pages/Rekening";
-import Transfer from "./pages/Transfer";
-import Laporan from "./pages/Laporan";
-import Settings from "./pages/Settings";
-import NotFound from "./pages/NotFound";
+// Route-level code splitting keeps recharts out of the landing page bundle.
+const Dashboard = lazyWithReload(() => import('./pages/Dashboard'));
+const Transfer = lazyWithReload(() => import('./pages/Transfer'));
+const Rekening = lazyWithReload(() => import('./pages/Rekening'));
+const Laporan = lazyWithReload(() => import('./pages/Laporan'));
+const Settings = lazyWithReload(() => import('./pages/Settings'));
 
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 5 * 60 * 1000,
+      staleTime: 60 * 1000,
       refetchOnWindowFocus: false,
+      retry: 1,
     },
   },
 });
 
+// Old /admin/* links keep working.
+const LEGACY = {
+  dashboard: '',
+  rekening: 'rekening',
+  transfer: 'transfer',
+  laporan: 'laporan',
+  settings: 'pengaturan',
+};
+const LegacyRedirect = () => {
+  const { page } = useParams();
+  const target = LEGACY[page];
+  return <Navigate to={target === undefined ? '/app' : `/app/${target}`.replace(/\/$/, '')} replace />;
+};
+
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <AppProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/admin" element={<Layout />}>
-              <Route index element={<Navigate to="/admin/dashboard" replace />} />
-              <Route path="dashboard" element={<Dashboard />} />
-              <Route path="rekening" element={<Rekening />} />
-              <Route path="transfer" element={<Transfer />} />
-              <Route path="laporan" element={<Laporan />} />
-              <Route path="settings" element={<Settings />} />
-            </Route>
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </TooltipProvider>
-    </AppProvider>
-  </QueryClientProvider>
+  <AppErrorBoundary>
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider attribute="class" defaultTheme="system" enableSystem storageKey="transaksiku-theme" disableTransitionOnChange>
+        <TooltipProvider delayDuration={200}>
+          <Toaster position="top-center" richColors closeButton />
+          <BrowserRouter>
+            <Suspense fallback={null}>
+              <Routes>
+                <Route path="/" element={<Index />} />
+                <Route path="/app" element={<AppShell />}>
+                  <Route index element={<Dashboard />} />
+                  <Route path="transfer" element={<Transfer />} />
+                  <Route path="rekening" element={<Rekening />} />
+                  <Route path="laporan" element={<Laporan />} />
+                  <Route path="pengaturan" element={<Settings />} />
+                </Route>
+                <Route path="/admin" element={<Navigate to="/app" replace />} />
+                <Route path="/admin/:page" element={<LegacyRedirect />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+          </BrowserRouter>
+        </TooltipProvider>
+      </ThemeProvider>
+    </QueryClientProvider>
+  </AppErrorBoundary>
 );
 
 export default App;
