@@ -2,95 +2,129 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/*
+  Transaksiku design tokens. All colors are HSL triplets.
+  ink      #1E2A5A  balance card, brand mark
+  jade     #0E7C66  primary action, success
+  saffron  #D9971E  pending
+  brick    #C2412D  failed, destructive
+  mint     #7FD6BF  accent on ink (logo, primary action on the balance slip)
+  paper    #F6F7F9  app background
+
+  *-text tokens are for status text on the matching *-soft background
+  and must stay at or above 4.5:1 against it.
 */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 220 20% 97%;
+    --foreground: 225 39% 13%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 225 39% 13%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 225 39% 13%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 168 80% 27%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 222 24% 94%;
+    --secondary-foreground: 225 39% 16%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 222 24% 95%;
+    --muted-foreground: 222 12% 42%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 222 24% 94%;
+    --accent-foreground: 225 39% 13%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 8 62% 47%;
+    --destructive-foreground: 0 0% 100%;
+    --danger-soft: 8 75% 95%;
+    --danger-text: 8 70% 36%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --success: 168 80% 27%;
+    --success-foreground: 0 0% 100%;
+    --success-soft: 160 50% 93%;
+    --success-text: 168 85% 22%;
 
-    --radius: 0.5rem;
+    --warning: 39 76% 40%;
+    --warning-foreground: 0 0% 100%;
+    --warning-soft: 42 90% 92%;
+    --warning-text: 32 85% 26%;
 
-    --sidebar-background: 0 0% 98%;
+    --mint: 164 49% 67%;
+    --mint-hover: 164 50% 75%;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
+    --ink: 228 50% 23%;
+    --ink-foreground: 220 30% 96%;
+    --ink-muted: 226 30% 72%;
 
-    --sidebar-primary: 240 5.9% 10%;
+    --border: 222 18% 89%;
+    --input: 222 10% 58%;
+    --ring: 168 80% 27%;
 
-    --sidebar-primary-foreground: 0 0% 98%;
+    --radius: 0.625rem;
 
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* In and out differ in lightness, not only hue. */
+    --chart-in: 165 62% 39%;
+    --chart-out: 228 50% 23%;
+    --chart-grid: 222 18% 91%;
+    --chart-axis: 222 12% 42%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --background: 226 33% 7%;
+    --foreground: 220 20% 93%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 226 28% 11%;
+    --card-foreground: 220 20% 93%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 226 28% 11%;
+    --popover-foreground: 220 20% 93%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 164 58% 46%;
+    --primary-foreground: 226 33% 7%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 226 22% 17%;
+    --secondary-foreground: 220 20% 93%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 226 22% 15%;
+    --muted-foreground: 222 14% 64%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 226 22% 17%;
+    --accent-foreground: 220 20% 93%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 8 70% 58%;
+    --destructive-foreground: 226 33% 7%;
+    --danger-soft: 8 40% 16%;
+    --danger-text: 8 85% 72%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --success: 164 58% 46%;
+    --success-foreground: 226 33% 7%;
+    --success-soft: 166 40% 14%;
+    --success-text: 164 58% 56%;
+
+    --warning: 40 85% 58%;
+    --warning-foreground: 226 33% 7%;
+    --warning-soft: 40 45% 15%;
+    --warning-text: 40 85% 62%;
+
+    --mint: 164 49% 67%;
+    --mint-hover: 164 50% 75%;
+
+    --ink: 229 45% 20%;
+    --ink-foreground: 220 30% 96%;
+    --ink-muted: 226 30% 72%;
+
+    --border: 226 20% 19%;
+    --input: 226 14% 45%;
+    --ring: 164 58% 46%;
+
+    --chart-in: 164 55% 60%;
+    --chart-out: 228 42% 52%;
+    --chart-grid: 226 20% 17%;
+    --chart-axis: 222 14% 64%;
   }
 }
 
@@ -99,7 +133,84 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background: hsl(var(--mint) / 0.55);
+    color: hsl(var(--foreground));
+  }
+
+  input,
+  textarea {
+    caret-color: hsl(var(--primary));
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Invalid fields keep their error color, also while focused. */
+  input[aria-invalid='true'],
+  textarea[aria-invalid='true'],
+  button[role='combobox'][aria-invalid='true'] {
+    border-color: hsl(var(--destructive));
+    --tw-ring-color: hsl(var(--destructive));
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Dashed rule used between ledger days and slip sections. */
+  .rule-dashed {
+    background-image: linear-gradient(to right, hsl(var(--border)) 55%, transparent 0);
+    background-size: 8px 1px;
+    background-repeat: repeat-x;
+    height: 1px;
+  }
+
+  /* Perforated edge used by the transfer receipt (struk). */
+  .perforated {
+    --hole: 7px;
+    -webkit-mask:
+      radial-gradient(circle var(--hole) at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--hole) at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle var(--hole) at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--hole) at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+  }
+  .print-hidden {
+    display: none !important;
   }
 }
